@@ -1,0 +1,35 @@
+{
+    "name": "ometrahq/craft-ometra",
+    "description": "Adds Ometra, cookieless and privacy-first web analytics, to your Craft CMS site.",
+    "type": "craft-plugin",
+    "license": "MIT",
+    "keywords": ["craft", "cms", "craftcms", "craft-plugin", "analytics", "privacy", "cookieless"],
+    "homepage": "https://ometra.io",
+    "authors": [
+        {
+            "name": "Ometra Inc.",
+            "homepage": "https://ometra.io"
+        }
+    ],
+    "support": {
+        "email": "support@ometra.io",
+        "docs": "https://ometra.io/docs"
+    },
+    "require": {
+        "php": "^8.2",
+        "craftcms/cms": "^5.0.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ometra\\craftometra\\": "src/"
+        }
+    },
+    "extra": {
+        "handle": "ometra",
+        "name": "Ometra Analytics",
+        "developer": "Ometra",
+        "developerUrl": "https://ometra.io",
+        "documentationUrl": "https://ometra.io/docs",
+        "class": "ometra\\craftometra\\Plugin"
+    }
+}

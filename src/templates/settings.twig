@@ -1,0 +1,53 @@
+{% import '_includes/forms.twig' as forms %}
+
+{% macro warning(name, overrides) %}
+    {%- if name in overrides -%}
+        {{ 'This is being overridden by the `{setting}` config setting in your `config/ometra.php` file.'|t('ometra', { setting: name })|md(inlineOnly=true) }}
+    {%- endif -%}
+{% endmacro %}
+
+{{ forms.autosuggestField({
+    label: 'Your snippet or site token'|t('ometra'),
+    instructions: 'In Ometra, go to Settings, then Install, and copy the snippet. Paste all of it here. No account yet? [Create one for free](https://ometra.io/register).'|t('ometra'),
+    id: 'token',
+    name: 'token',
+    value: settings.token,
+    suggestEnvVars: true,
+    class: 'code',
+    errors: settings.getErrors('token'),
+    warning: _self.warning('token', overrides),
+    disabled: 'token' in overrides,
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Skip people who can open the control panel'|t('ometra'),
+    instructions: 'Keeps your own team out of your numbers.'|t('ometra'),
+    id: 'skipCpUsers',
+    name: 'skipCpUsers',
+    on: settings.skipCpUsers,
+    warning: _self.warning('skipCpUsers', overrides),
+    disabled: 'skipCpUsers' in overrides,
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Skip everyone who is logged in'|t('ometra'),
+    instructions: 'Turn this on to leave out members and customers with accounts too.'|t('ometra'),
+    id: 'skipAllUsers',
+    name: 'skipAllUsers',
+    on: settings.skipAllUsers,
+    warning: _self.warning('skipAllUsers', overrides),
+    disabled: 'skipAllUsers' in overrides,
+}) }}
+
+{{ forms.textareaField({
+    label: 'Do not count these pages'|t('ometra'),
+    instructions: 'One path per line. Use `*` as a wildcard, for example `members/*`. Previews and the control panel are never counted.'|t('ometra'),
+    id: 'excludedPaths',
+    name: 'excludedPaths',
+    value: settings.excludedPaths,
+    rows: 4,
+    class: 'code',
+    errors: settings.getErrors('excludedPaths'),
+    warning: _self.warning('excludedPaths', overrides),
+    disabled: 'excludedPaths' in overrides,
+}) }}
